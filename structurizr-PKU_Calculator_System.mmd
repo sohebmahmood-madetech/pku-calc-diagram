@@ -1,0 +1,28 @@
+graph TB
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["PKU Calculator System - Containers"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    1["<div style='font-weight: bold'>User with PKU</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div>"]
+    style 1 fill:#116611,stroke:#0b470b,color:#ffffff
+    14["<div style='font-weight: bold'>Sendgrid Email System</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div>"]
+    style 14 fill:#2986cc,stroke:#1c5d8e,color:#ffffff
+
+    subgraph 2 ["PKU Calculator System"]
+      style 2 fill:#ffffff,stroke:#1f5f1f,color:#1f5f1f
+
+      13[("<div style='font-weight: bold'>Database Schema</div><div style='font-size: 70%; margin-top: 0px'>[Container]</div>")]
+      style 13 fill:#2d882d,stroke:#1f5f1f,color:#ffffff
+      3["<div style='font-weight: bold'>Frontend interfaces</div><div style='font-size: 70%; margin-top: 0px'>[Container]</div>"]
+      style 3 fill:#2d882d,stroke:#1f5f1f,color:#ffffff
+      6["<div style='font-weight: bold'>Backend</div><div style='font-size: 70%; margin-top: 0px'>[Container]</div>"]
+      style 6 fill:#2d882d,stroke:#1f5f1f,color:#ffffff
+    end
+
+    1-. "<div>Tracks PKU dietary and blood<br />spots from</div><div style='font-size: 70%'></div>" .->3
+    3-. "<div>Fetches PKU dietary and blood<br />spot data for user from</div><div style='font-size: 70%'></div>" .->6
+    6-. "<div>Request email gets sent to<br />user</div><div style='font-size: 70%'></div>" .->14
+    14-. "<div>User gets email about<br />forgotten password/email<br />login via URL</div><div style='font-size: 70%'></div>" .->1
+    6-. "<div>Reads from and writes to</div><div style='font-size: 70%'></div>" .->13
+  end

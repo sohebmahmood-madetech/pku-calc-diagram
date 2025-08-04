@@ -1,0 +1,17 @@
+graph LR
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["PKU Calculator System - System Context"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    1["<div style='font-weight: bold'>User with PKU</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div>"]
+    style 1 fill:#116611,stroke:#0b470b,color:#ffffff
+    14["<div style='font-weight: bold'>Sendgrid Email System</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div>"]
+    style 14 fill:#2986cc,stroke:#1c5d8e,color:#ffffff
+    2["<div style='font-weight: bold'>PKU Calculator System</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Small monolith Java app</div>"]
+    style 2 fill:#2d882d,stroke:#1f5f1f,color:#ffffff
+
+    1-. "<div>Gets PKU information from</div><div style='font-size: 70%'></div>" .->2
+    2-. "<div>Request email gets sent to<br />user</div><div style='font-size: 70%'></div>" .->14
+    14-. "<div>User gets email about<br />forgotten password/email<br />login via URL</div><div style='font-size: 70%'></div>" .->1
+  end

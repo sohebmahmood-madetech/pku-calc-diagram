@@ -1,0 +1,257 @@
+title: |`md
+  # PKU Calculator System - Backend - Components
+`| {
+  near: top-center
+}
+direction: down
+container_3: {
+  label: "Frontend interfaces\n[Container]"
+  shape: rectangle
+  style: {
+    fill: "#2d882d"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#1f5f1f"
+  }
+}
+container_13: {
+  label: "Database Schema\n[Container]"
+  shape: cylinder
+  style: {
+    fill: "#2d882d"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#1f5f1f"
+  }
+}
+container_14: {
+  label: "Sendgrid Email System\n[Software System]"
+  shape: person
+  style: {
+    fill: "#2986cc"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#1c5d8e"
+  }
+}
+
+container_6: {
+  label: "Backend\n[Container]"
+  shape: rectangle
+  style: {
+    fill: "#2d882d"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#1f5f1f"
+  }
+}
+container_6.container_10: {
+  label: "Supplement Controller\n[Component]"
+  shape: rectangle
+  style: {
+    fill: "#6cab6c"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#4b774b"
+  }
+}
+container_6.container_11: {
+  label: "Meal Controller\n[Component]"
+  shape: rectangle
+  style: {
+    fill: "#6cab6c"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#4b774b"
+  }
+}
+container_6.container_12: {
+  label: "Email Controller\n[Component]"
+  shape: rectangle
+  style: {
+    fill: "#6cab6c"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#4b774b"
+  }
+}
+container_6.container_7: {
+  label: "Diet Controller\n[Component]"
+  shape: rectangle
+  style: {
+    fill: "#6cab6c"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#4b774b"
+  }
+}
+container_6.container_8: {
+  label: "Bloodspot Controller\n[Component]"
+  shape: rectangle
+  style: {
+    fill: "#6cab6c"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#4b774b"
+  }
+}
+container_6.container_9: {
+  label: "User Auth Controller\n[Component]"
+  shape: rectangle
+  style: {
+    fill: "#6cab6c"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#4b774b"
+  }
+}
+container_3 -> container_6.container_7: {
+  label: "Reads and writes dietary data to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_6.container_11 -> container_6.container_7: {
+  label: "Fetches dietary data from"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_3 -> container_6.container_8: {
+  label: "Reads and writes blood spot data to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_3 -> container_6.container_10: {
+  label: "Reads and writes supplement data to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_3 -> container_6.container_11: {
+  label: "Reads and writes meal data to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_6.container_9 -> container_6.container_12: {
+  label: "Sends email to user for forgotten password/email login via URL"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_6.container_12 -> container_14: {
+  label: "Request email gets sent to user"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_3 -> container_6.container_9: {
+  label: "Authenticates user against"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_6.container_7 -> container_13: {
+  label: "Reads from and writes to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_6.container_10 -> container_13: {
+  label: "Reads from and writes to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_6.container_11 -> container_13: {
+  label: "Reads from and writes to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_6.container_8 -> container_13: {
+  label: "Reads from and writes to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_6.container_9 -> container_13: {
+  label: "Reads from and writes to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}

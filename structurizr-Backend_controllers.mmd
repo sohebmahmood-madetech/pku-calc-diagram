@@ -1,0 +1,44 @@
+graph TB
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["PKU Calculator System - Backend - Components"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    3["<div style='font-weight: bold'>Frontend interfaces</div><div style='font-size: 70%; margin-top: 0px'>[Container]</div>"]
+    style 3 fill:#2d882d,stroke:#1f5f1f,color:#ffffff
+    13[("<div style='font-weight: bold'>Database Schema</div><div style='font-size: 70%; margin-top: 0px'>[Container]</div>")]
+    style 13 fill:#2d882d,stroke:#1f5f1f,color:#ffffff
+    14["<div style='font-weight: bold'>Sendgrid Email System</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div>"]
+    style 14 fill:#2986cc,stroke:#1c5d8e,color:#ffffff
+
+    subgraph 6 ["Backend"]
+      style 6 fill:#ffffff,stroke:#1f5f1f,color:#1f5f1f
+
+      10["<div style='font-weight: bold'>Supplement Controller</div><div style='font-size: 70%; margin-top: 0px'>[Component]</div>"]
+      style 10 fill:#6cab6c,stroke:#4b774b,color:#ffffff
+      11["<div style='font-weight: bold'>Meal Controller</div><div style='font-size: 70%; margin-top: 0px'>[Component]</div>"]
+      style 11 fill:#6cab6c,stroke:#4b774b,color:#ffffff
+      12["<div style='font-weight: bold'>Email Controller</div><div style='font-size: 70%; margin-top: 0px'>[Component]</div>"]
+      style 12 fill:#6cab6c,stroke:#4b774b,color:#ffffff
+      7["<div style='font-weight: bold'>Diet Controller</div><div style='font-size: 70%; margin-top: 0px'>[Component]</div>"]
+      style 7 fill:#6cab6c,stroke:#4b774b,color:#ffffff
+      8["<div style='font-weight: bold'>Bloodspot Controller</div><div style='font-size: 70%; margin-top: 0px'>[Component]</div>"]
+      style 8 fill:#6cab6c,stroke:#4b774b,color:#ffffff
+      9["<div style='font-weight: bold'>User Auth Controller</div><div style='font-size: 70%; margin-top: 0px'>[Component]</div>"]
+      style 9 fill:#6cab6c,stroke:#4b774b,color:#ffffff
+    end
+
+    3-. "<div>Reads and writes dietary data<br />to</div><div style='font-size: 70%'></div>" .->7
+    11-. "<div>Fetches dietary data from</div><div style='font-size: 70%'></div>" .->7
+    3-. "<div>Reads and writes blood spot<br />data to</div><div style='font-size: 70%'></div>" .->8
+    3-. "<div>Reads and writes supplement<br />data to</div><div style='font-size: 70%'></div>" .->10
+    3-. "<div>Reads and writes meal data to</div><div style='font-size: 70%'></div>" .->11
+    9-. "<div>Sends email to user for<br />forgotten password/email<br />login via URL</div><div style='font-size: 70%'></div>" .->12
+    12-. "<div>Request email gets sent to<br />user</div><div style='font-size: 70%'></div>" .->14
+    3-. "<div>Authenticates user against</div><div style='font-size: 70%'></div>" .->9
+    7-. "<div>Reads from and writes to</div><div style='font-size: 70%'></div>" .->13
+    10-. "<div>Reads from and writes to</div><div style='font-size: 70%'></div>" .->13
+    11-. "<div>Reads from and writes to</div><div style='font-size: 70%'></div>" .->13
+    8-. "<div>Reads from and writes to</div><div style='font-size: 70%'></div>" .->13
+    9-. "<div>Reads from and writes to</div><div style='font-size: 70%'></div>" .->13
+  end

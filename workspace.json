@@ -1,0 +1,549 @@
+{
+  "configuration" : { },
+  "description" : "PKU Calculator Architecture",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedAgent" : "structurizr-ui",
+  "lastModifiedDate" : "2025-07-02T10:05:32Z",
+  "model" : {
+    "people" : [ {
+      "id" : "1",
+      "location" : "Unspecified",
+      "name" : "User with PKU",
+      "properties" : {
+        "structurizr.dsl.identifier" : "u"
+      },
+      "relationships" : [ {
+        "description" : "Gets PKU information from",
+        "destinationId" : "2",
+        "id" : "15",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Tracks PKU dietary and blood spots from",
+        "destinationId" : "3",
+        "id" : "16",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "containers" : [ {
+        "components" : [ {
+          "documentation" : { },
+          "id" : "4",
+          "name" : "Web Application",
+          "properties" : {
+            "structurizr.dsl.identifier" : "ss.iface.wa"
+          },
+          "tags" : "Element,Component,Web App"
+        }, {
+          "documentation" : { },
+          "id" : "5",
+          "name" : "Mobile Application",
+          "properties" : {
+            "structurizr.dsl.identifier" : "ss.iface.ma"
+          },
+          "tags" : "Element,Component,Mobile App"
+        } ],
+        "documentation" : { },
+        "id" : "3",
+        "name" : "Frontend interfaces",
+        "properties" : {
+          "structurizr.dsl.identifier" : "ss.iface"
+        },
+        "relationships" : [ {
+          "description" : "Fetches PKU dietary and blood spot data for user from",
+          "destinationId" : "6",
+          "id" : "17",
+          "sourceId" : "3",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Reads and writes dietary data to",
+          "destinationId" : "7",
+          "id" : "18",
+          "sourceId" : "3",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Reads and writes blood spot data to",
+          "destinationId" : "8",
+          "id" : "20",
+          "sourceId" : "3",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Reads and writes supplement data to",
+          "destinationId" : "10",
+          "id" : "21",
+          "sourceId" : "3",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Reads and writes meal data to",
+          "destinationId" : "11",
+          "id" : "22",
+          "sourceId" : "3",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Authenticates user against",
+          "destinationId" : "9",
+          "id" : "28",
+          "sourceId" : "3",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container"
+      }, {
+        "components" : [ {
+          "documentation" : { },
+          "id" : "7",
+          "name" : "Diet Controller",
+          "properties" : {
+            "structurizr.dsl.identifier" : "ss.be.diet"
+          },
+          "relationships" : [ {
+            "description" : "Reads from and writes to",
+            "destinationId" : "13",
+            "id" : "29",
+            "sourceId" : "7",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : { },
+          "id" : "8",
+          "name" : "Bloodspot Controller",
+          "properties" : {
+            "structurizr.dsl.identifier" : "ss.be.bspot"
+          },
+          "relationships" : [ {
+            "description" : "Reads from and writes to",
+            "destinationId" : "13",
+            "id" : "33",
+            "sourceId" : "8",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : { },
+          "id" : "9",
+          "name" : "User Auth Controller",
+          "properties" : {
+            "structurizr.dsl.identifier" : "ss.be.auth"
+          },
+          "relationships" : [ {
+            "description" : "Sends email to user for forgotten password/email login via URL",
+            "destinationId" : "12",
+            "id" : "23",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Reads from and writes to",
+            "destinationId" : "13",
+            "id" : "34",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : { },
+          "id" : "10",
+          "name" : "Supplement Controller",
+          "properties" : {
+            "structurizr.dsl.identifier" : "ss.be.supp"
+          },
+          "relationships" : [ {
+            "description" : "Reads from and writes to",
+            "destinationId" : "13",
+            "id" : "31",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : { },
+          "id" : "11",
+          "name" : "Meal Controller",
+          "properties" : {
+            "structurizr.dsl.identifier" : "ss.be.meal"
+          },
+          "relationships" : [ {
+            "description" : "Fetches dietary data from",
+            "destinationId" : "7",
+            "id" : "19",
+            "sourceId" : "11",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Reads from and writes to",
+            "destinationId" : "13",
+            "id" : "32",
+            "sourceId" : "11",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : { },
+          "id" : "12",
+          "name" : "Email Controller",
+          "properties" : {
+            "structurizr.dsl.identifier" : "ss.be.email"
+          },
+          "relationships" : [ {
+            "description" : "Request email gets sent to user",
+            "destinationId" : "14",
+            "id" : "24",
+            "sourceId" : "12",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        } ],
+        "documentation" : { },
+        "id" : "6",
+        "name" : "Backend",
+        "properties" : {
+          "structurizr.dsl.identifier" : "ss.be"
+        },
+        "relationships" : [ {
+          "description" : "Request email gets sent to user",
+          "destinationId" : "14",
+          "id" : "25",
+          "linkedRelationshipId" : "24",
+          "sourceId" : "6"
+        }, {
+          "description" : "Reads from and writes to",
+          "destinationId" : "13",
+          "id" : "30",
+          "linkedRelationshipId" : "29",
+          "sourceId" : "6"
+        } ],
+        "tags" : "Element,Container"
+      }, {
+        "documentation" : { },
+        "id" : "13",
+        "name" : "Database Schema",
+        "properties" : {
+          "structurizr.dsl.identifier" : "ss.db"
+        },
+        "tags" : "Element,Container,Database"
+      } ],
+      "description" : "Small monolith Java app",
+      "documentation" : { },
+      "id" : "2",
+      "location" : "Unspecified",
+      "name" : "PKU Calculator System",
+      "properties" : {
+        "structurizr.dsl.identifier" : "ss"
+      },
+      "relationships" : [ {
+        "description" : "Request email gets sent to user",
+        "destinationId" : "14",
+        "id" : "26",
+        "linkedRelationshipId" : "24",
+        "sourceId" : "2"
+      } ],
+      "tags" : "Element,Software System,PKU System"
+    }, {
+      "documentation" : { },
+      "id" : "14",
+      "location" : "Unspecified",
+      "name" : "Sendgrid Email System",
+      "properties" : {
+        "structurizr.dsl.identifier" : "mcemail"
+      },
+      "relationships" : [ {
+        "description" : "User gets email about forgotten password/email login via URL",
+        "destinationId" : "1",
+        "id" : "27",
+        "sourceId" : "14",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System,Sendgrid"
+    } ]
+  },
+  "name" : "PKU Calculator",
+  "properties" : {
+    "structurizr.dsl" : "d29ya3NwYWNlICJQS1UgQ2FsY3VsYXRvciIgIlBLVSBDYWxjdWxhdG9yIEFyY2hpdGVjdHVyZSIgewoKICAgICFpZGVudGlmaWVycyBoaWVyYXJjaGljYWwKCiAgICBtb2RlbCB7CiAgICAgICAgdSA9IHBlcnNvbiAiVXNlciB3aXRoIFBLVSIKICAgICAgICBzcyA9IHNvZnR3YXJlU3lzdGVtICJQS1UgQ2FsY3VsYXRvciBTeXN0ZW0iIHsKICAgICAgICAgICAgZGVzY3JpcHRpb24gIlNtYWxsIG1vbm9saXRoIEphdmEgYXBwIgogICAgICAgICAgICBpZmFjZSA9IGNvbnRhaW5lciAiRnJvbnRlbmQgaW50ZXJmYWNlcyIgewogICAgICAgICAgICAgICAgd2EgPSBjb21wb25lbnQgIldlYiBBcHBsaWNhdGlvbiIgewogICAgICAgICAgICAgICAgICAgIHRhZ3MgIldlYiBBcHAiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgIG1hID0gY29tcG9uZW50ICJNb2JpbGUgQXBwbGljYXRpb24iIHsKICAgICAgICAgICAgICAgICAgICB0YWdzICJNb2JpbGUgQXBwIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgICAgIGJlID0gY29udGFpbmVyICJCYWNrZW5kIiB7CiAgICAgICAgICAgICAgICBkaWV0ID0gY29tcG9uZW50ICJEaWV0IENvbnRyb2xsZXIiCiAgICAgICAgICAgICAgICBic3BvdCA9IGNvbXBvbmVudCAiQmxvb2RzcG90IENvbnRyb2xsZXIiCiAgICAgICAgICAgICAgICBhdXRoID0gY29tcG9uZW50ICJVc2VyIEF1dGggQ29udHJvbGxlciIKICAgICAgICAgICAgICAgIHN1cHAgPSBjb21wb25lbnQgIlN1cHBsZW1lbnQgQ29udHJvbGxlciIKICAgICAgICAgICAgICAgIG1lYWwgPSBjb21wb25lbnQgIk1lYWwgQ29udHJvbGxlciIKICAgICAgICAgICAgICAgIGVtYWlsID0gY29tcG9uZW50ICJFbWFpbCBDb250cm9sbGVyIgogICAgICAgICAgICB9CiAgICAgICAgICAgIGRiID0gY29udGFpbmVyICJEYXRhYmFzZSBTY2hlbWEiIHsKICAgICAgICAgICAgICAgIHRhZ3MgIkRhdGFiYXNlIgogICAgICAgICAgICB9CiAgICAgICAgICAgIHRhZ3MgIlBLVSBTeXN0ZW0iCiAgICAgICAgfQogICAgICAgIAogICAgICAgIG1jRW1haWwgPSBzb2Z0d2FyZVN5c3RlbSAiU2VuZGdyaWQgRW1haWwgU3lzdGVtInsKICAgICAgICAgICAgdGFncyAiU2VuZGdyaWQiCiAgICAgICAgfQogICAgICAgIAogICAgICAgIHUgLT4gc3MgIkdldHMgUEtVIGluZm9ybWF0aW9uIGZyb20iCiAgICAgICAgdSAtPiBzcy5pZmFjZSAiVHJhY2tzIFBLVSBkaWV0YXJ5IGFuZCBibG9vZCBzcG90cyBmcm9tIgogICAgICAgIHNzLmlmYWNlIC0+IHNzLmJlICJGZXRjaGVzIFBLVSBkaWV0YXJ5IGFuZCBibG9vZCBzcG90IGRhdGEgZm9yIHVzZXIgZnJvbSIKICAgICAgICAKICAgICAgICBzcy5pZmFjZSAtPiBzcy5iZS5kaWV0ICJSZWFkcyBhbmQgd3JpdGVzIGRpZXRhcnkgZGF0YSB0byIKICAgICAgICBzcy5iZS5tZWFsIC0+IHNzLmJlLmRpZXQgIkZldGNoZXMgZGlldGFyeSBkYXRhIGZyb20iCiAgICAgICAgc3MuaWZhY2UgLT4gc3MuYmUuYnNwb3QgIlJlYWRzIGFuZCB3cml0ZXMgYmxvb2Qgc3BvdCBkYXRhIHRvIgogICAgICAgIHNzLmlmYWNlIC0+IHNzLmJlLnN1cHAgIlJlYWRzIGFuZCB3cml0ZXMgc3VwcGxlbWVudCBkYXRhIHRvIgogICAgICAgIHNzLmlmYWNlIC0+IHNzLmJlLm1lYWwgIlJlYWRzIGFuZCB3cml0ZXMgbWVhbCBkYXRhIHRvIgogICAgICAgIHNzLmJlLmF1dGggLT4gc3MuYmUuZW1haWwgIlNlbmRzIGVtYWlsIHRvIHVzZXIgZm9yIGZvcmdvdHRlbiBwYXNzd29yZC9lbWFpbCBsb2dpbiB2aWEgVVJMIgogICAgICAgIHNzLmJlLmVtYWlsIC0+IG1jRW1haWwgIlJlcXVlc3QgZW1haWwgZ2V0cyBzZW50IHRvIHVzZXIiCiAgICAgICAgbWNFbWFpbCAtPiB1ICJVc2VyIGdldHMgZW1haWwgYWJvdXQgZm9yZ290dGVuIHBhc3N3b3JkL2VtYWlsIGxvZ2luIHZpYSBVUkwiCiAgICAgICAgc3MuaWZhY2UgLT4gc3MuYmUuYXV0aCAiQXV0aGVudGljYXRlcyB1c2VyIGFnYWluc3QiCiAgICAgICAgCiAgICAgICAgc3MuYmUuZGlldCAtPiBzcy5kYiAiUmVhZHMgZnJvbSBhbmQgd3JpdGVzIHRvIgogICAgICAgIHNzLmJlLnN1cHAgLT4gc3MuZGIgIlJlYWRzIGZyb20gYW5kIHdyaXRlcyB0byIKICAgICAgICBzcy5iZS5tZWFsIC0+IHNzLmRiICJSZWFkcyBmcm9tIGFuZCB3cml0ZXMgdG8iCiAgICAgICAgc3MuYmUuYnNwb3QgLT4gc3MuZGIgIlJlYWRzIGZyb20gYW5kIHdyaXRlcyB0byIKICAgICAgICBzcy5iZS5hdXRoIC0+IHNzLmRiICJSZWFkcyBmcm9tIGFuZCB3cml0ZXMgdG8iCiAgICB9CiAgICAKICAgIHZpZXdzIHsKICAgICAgICBzeXN0ZW1Db250ZXh0IHNzICJPdmVydmlldyIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b2xheW91dCBscgogICAgICAgIH0KICAgICAgICAKICAgICAgICBjb250YWluZXIgc3MgIlBLVV9DYWxjdWxhdG9yX1N5c3RlbSIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b2xheW91dCB0YgogICAgICAgIH0KICAgICAgICAKICAgICAgICBjb21wb25lbnQgc3MuYmUgIkJhY2tlbmRfY29udHJvbGxlcnMiIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9sYXlvdXQgdGIKICAgICAgICB9CiAgICAgICAgCiAgICAgICAgY29tcG9uZW50IHNzLmlmYWNlICJGcm9udGVuZF9pbnRlcmZhY2VzIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvbGF5b3V0IHRiCiAgICAgICAgfQogICAgCiAgICAgICAgCiAgICAgICAgc3R5bGVzIHsKICAgICAgICAgICAgZWxlbWVudCAiRWxlbWVudCIgewogICAgICAgICAgICAgICAgY29sb3Igd2hpdGUKICAgICAgICAgICAgfQogICAgICAgICAgICAKICAgICAgICAgICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMxMTY2MTEKICAgICAgICAgICAgICAgIHNoYXBlIHBlcnNvbgogICAgICAgICAgICB9CiAgICAgICAgICAgIAogICAgICAgICAgICBlbGVtZW50ICJQS1UgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMyRDg4MkQKICAgICAgICAgICAgfQogICAgICAgICAgICAKICAgICAgICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMyRDg4MkQKICAgICAgICAgICAgfQogICAgICAgICAgICAKICAgICAgICAgICAgZWxlbWVudCAiQ29tcG9uZW50IiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM2Y2FiNmMKICAgICAgICAgICAgfQogICAgICAgICAgICAKICAgICAgICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICAgICAgICAgIHNoYXBlIGN5bGluZGVyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiV2ViIEFwcCIgewogICAgICAgICAgICAgICAgc2hhcGUgIldlYkJyb3dzZXIiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiTW9iaWxlIEFwcCIgewogICAgICAgICAgICAgICAgc2hhcGUgIk1vYmlsZURldmljZVBvcnRyYWl0IgogICAgICAgICAgICB9CiAgICAgICAgICAgIAogICAgICAgICAgICBlbGVtZW50ICJTZW5kZ3JpZCIgewogICAgICAgICAgICAgICAgc2hhcGUgIlJvYm90IgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMjk4NmNjCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cgp9"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "containerId" : "6",
+      "dimensions" : {
+        "height" : 2600,
+        "width" : 3834
+      },
+      "elements" : [ {
+        "id" : "3",
+        "x" : 1195,
+        "y" : 165
+      }, {
+        "id" : "7",
+        "x" : 1195,
+        "y" : 1365
+      }, {
+        "id" : "8",
+        "x" : 2695,
+        "y" : 765
+      }, {
+        "id" : "9",
+        "x" : 445,
+        "y" : 765
+      }, {
+        "id" : "10",
+        "x" : 1945,
+        "y" : 765
+      }, {
+        "id" : "11",
+        "x" : 1195,
+        "y" : 765
+      }, {
+        "id" : "12",
+        "x" : 445,
+        "y" : 1365
+      }, {
+        "id" : "13",
+        "x" : 2483,
+        "y" : 2015
+      }, {
+        "id" : "14",
+        "x" : 445,
+        "y" : 1965
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Backend_controllers",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "18",
+        "vertices" : [ {
+          "x" : 295,
+          "y" : 661
+        }, {
+          "x" : 295,
+          "y" : 1065
+        } ]
+      }, {
+        "id" : "19"
+      }, {
+        "id" : "20",
+        "vertices" : [ {
+          "x" : 2545,
+          "y" : 661
+        } ]
+      }, {
+        "id" : "21"
+      }, {
+        "id" : "22"
+      }, {
+        "id" : "23"
+      }, {
+        "id" : "24"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "29",
+        "vertices" : [ {
+          "x" : 1870,
+          "y" : 1769
+        } ]
+      }, {
+        "id" : "31",
+        "vertices" : [ {
+          "x" : 2937,
+          "y" : 1365
+        }, {
+          "x" : 2937,
+          "y" : 1769
+        } ]
+      }, {
+        "id" : "32",
+        "vertices" : [ {
+          "x" : 2329,
+          "y" : 1365
+        } ]
+      }, {
+        "id" : "33",
+        "vertices" : [ {
+          "x" : 3545,
+          "y" : 1365
+        }, {
+          "x" : 3545,
+          "y" : 1769
+        } ]
+      }, {
+        "id" : "34",
+        "vertices" : [ {
+          "x" : 1795,
+          "y" : 1365
+        } ]
+      } ]
+    }, {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "containerId" : "3",
+      "dimensions" : {
+        "height" : 961,
+        "width" : 1640
+      },
+      "elements" : [ {
+        "id" : "4",
+        "x" : 970,
+        "y" : 185
+      }, {
+        "id" : "5",
+        "x" : 220,
+        "y" : 185
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Frontend_interfaces",
+      "order" : 4
+    } ],
+    "configuration" : {
+      "branding" : { },
+      "lastSavedView" : "Backend_controllers",
+      "metadataSymbols" : "SquareBrackets",
+      "styles" : {
+        "elements" : [ {
+          "color" : "#ffffff",
+          "tag" : "Element"
+        }, {
+          "background" : "#116611",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#2d882d",
+          "tag" : "PKU System"
+        }, {
+          "background" : "#2d882d",
+          "tag" : "Container"
+        }, {
+          "background" : "#6cab6c",
+          "tag" : "Component"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "shape" : "WebBrowser",
+          "tag" : "Web App"
+        }, {
+          "shape" : "MobileDevicePortrait",
+          "tag" : "Mobile App"
+        }, {
+          "background" : "#2986cc",
+          "shape" : "Robot",
+          "tag" : "Sendgrid"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "dimensions" : {
+        "height" : 2720,
+        "width" : 1932
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 1331,
+        "y" : 2085
+      }, {
+        "id" : "3",
+        "x" : 219,
+        "y" : 185
+      }, {
+        "id" : "6",
+        "x" : 219,
+        "y" : 785
+      }, {
+        "id" : "13",
+        "x" : 219,
+        "y" : 1435
+      }, {
+        "id" : "14",
+        "x" : 969,
+        "y" : 1385
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "PKU_Calculator_System",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "16",
+        "vertices" : [ {
+          "x" : 1569,
+          "y" : 1839
+        }, {
+          "x" : 1569,
+          "y" : 1385
+        } ]
+      }, {
+        "id" : "17"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "30"
+      } ],
+      "softwareSystemId" : "2"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "dimensions" : {
+        "height" : 1054,
+        "width" : 2250
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 199,
+        "y" : 419
+      }, {
+        "id" : "2",
+        "x" : 899,
+        "y" : 165
+      }, {
+        "id" : "14",
+        "x" : 1649,
+        "y" : 419
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Overview",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "15"
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "27"
+      } ],
+      "softwareSystemId" : "2"
+    } ]
+  }
+}

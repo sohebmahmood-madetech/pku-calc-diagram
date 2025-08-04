@@ -1,0 +1,130 @@
+title: |`md
+  # PKU Calculator System - Containers
+`| {
+  near: top-center
+}
+direction: down
+container_1: {
+  label: "User with PKU\n[Person]"
+  shape: person
+  style: {
+    fill: "#116611"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#0b470b"
+  }
+}
+container_14: {
+  label: "Sendgrid Email System\n[Software System]"
+  shape: person
+  style: {
+    fill: "#2986cc"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#1c5d8e"
+  }
+}
+
+container_2: {
+  label: "PKU Calculator System\n[Software System]"
+  shape: rectangle
+  tooltip: "Small monolith Java app"
+  style: {
+    fill: "#2d882d"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#1f5f1f"
+  }
+}
+container_2.container_13: {
+  label: "Database Schema\n[Container]"
+  shape: cylinder
+  style: {
+    fill: "#2d882d"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#1f5f1f"
+  }
+}
+container_2.container_3: {
+  label: "Frontend interfaces\n[Container]"
+  shape: rectangle
+  style: {
+    fill: "#2d882d"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#1f5f1f"
+  }
+}
+container_2.container_6: {
+  label: "Backend\n[Container]"
+  shape: rectangle
+  style: {
+    fill: "#2d882d"
+    font-color: "#ffffff"
+    font-size: 24
+    multiple: false
+    opacity: 1.0
+    stroke: "#1f5f1f"
+  }
+}
+container_1 -> container_2.container_3: {
+  label: "Tracks PKU dietary and blood spots from"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_2.container_3 -> container_2.container_6: {
+  label: "Fetches PKU dietary and blood spot data for user from"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_2.container_6 -> container_14: {
+  label: "Request email gets sent to user"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_14 -> container_1: {
+  label: "User gets email about forgotten password/email login via URL"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+container_2.container_6 -> container_2.container_13: {
+  label: "Reads from and writes to"
+  style: {
+    font-size: 24
+    opacity: 1.0
+    stroke: "#707070"
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
